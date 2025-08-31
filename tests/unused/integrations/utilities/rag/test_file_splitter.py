@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 from langchain_core.documents import Document
 from langchain_text_splitters import MarkdownHeaderTextSplitter, HTMLHeaderTextSplitter, RecursiveCharacterTextSplitter
-from mindsdb.integrations.utilities.rag.splitters.file_splitter import FileSplitter, FileSplitterConfig
+from okapi.integrations.utilities.rag.splitters.file_splitter import FileSplitter, FileSplitterConfig
 
 
 def test_split_documents_pdf():

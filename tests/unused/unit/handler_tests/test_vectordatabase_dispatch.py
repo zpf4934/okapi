@@ -5,7 +5,7 @@ import pytest
 from mindsdb_sql_parser import parse_sql
 from pandas.testing import assert_frame_equal
 
-from mindsdb.integrations.libs.vectordatabase_handler import (
+from okapi.integrations.libs.vectordatabase_handler import (
     FilterCondition,
     FilterOperator,
     VectorStoreHandler,

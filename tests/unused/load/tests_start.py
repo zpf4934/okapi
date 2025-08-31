@@ -2,7 +2,7 @@ from locust import between, HttpUser
 from tests.load.test_postgresql import PostgreSQLConnectionBehavior
 from tests.utils.config import get_value_from_json_env_var
 
-from mindsdb.utilities import log
+from okapi.utilities import log
 
 logger = log.getLogger(__name__)
 

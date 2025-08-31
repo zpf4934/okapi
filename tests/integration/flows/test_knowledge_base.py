@@ -6,7 +6,7 @@ import os
 import pytest
 import mindsdb_sdk
 
-from mindsdb.utilities import log
+from okapi.utilities import log
 from tests.integration.conftest import HTTP_API_ROOT
 
 

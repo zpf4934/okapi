@@ -4,10 +4,10 @@ import pandas as pd
 from langchain.chains.combine_documents.map_reduce import MapReduceDocumentsChain
 from langchain_core.documents import Document
 
-from mindsdb.integrations.libs.vectordatabase_handler import VectorStoreHandler
-from mindsdb.integrations.utilities.rag.chains.map_reduce_summarizer_chain import MapReduceSummarizerChain
-from mindsdb.integrations.utilities.rag.settings import SummarizationConfig
-from mindsdb.integrations.utilities.sql_utils import FilterCondition, FilterOperator
+from okapi.integrations.libs.vectordatabase_handler import VectorStoreHandler
+from okapi.integrations.utilities.rag.chains.map_reduce_summarizer_chain import MapReduceSummarizerChain
+from okapi.integrations.utilities.rag.settings import SummarizationConfig
+from okapi.integrations.utilities.sql_utils import FilterCondition, FilterOperator
 
 
 class TestMapReduceSummarizerChain:

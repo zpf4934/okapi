@@ -1,5 +1,5 @@
-from mindsdb.integrations.utilities.rag.loaders.vector_store_loader.pgvector import PGVectorMDB
-from mindsdb.integrations.handlers.langchain_embedding_handler.fastapi_embeddings import FastAPIEmbeddings
+from okapi.integrations.utilities.rag.loaders.vector_store_loader.pgvector import PGVectorMDB
+from okapi.integrations.handlers.langchain_embedding_handler.fastapi_embeddings import FastAPIEmbeddings
 
 
 def setup_pgvector_database():

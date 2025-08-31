@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import MagicMock, patch
 
-from mindsdb.interfaces.skills.sql_agent import SQLAgent
+from okapi.interfaces.skills.sql_agent import SQLAgent
 
 
 @pytest.fixture

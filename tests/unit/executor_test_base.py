@@ -15,8 +15,8 @@ import pandas as pd
 from prometheus_client import REGISTRY
 from mindsdb_sql_parser import parse_sql
 
-from mindsdb.utilities import log
-from mindsdb.utilities.render.sqlalchemy_render import SqlalchemyRender
+from okapi.utilities import log
+from okapi.utilities.render.sqlalchemy_render import SqlalchemyRender
 
 logger = log.getLogger(__name__)
 
@@ -62,11 +62,11 @@ class BaseUnitTest:
         os.environ["MINDSDB_CONFIG_PATH"] = cfg_file
 
         # initialize config
-        from mindsdb.utilities.config import Config
+        from okapi.utilities.config import Config
 
         Config()
 
-        from mindsdb.interfaces.storage import db
+        from okapi.interfaces.storage import db
 
         db.init()
         cls.db = db
@@ -108,7 +108,7 @@ class BaseUnitTest:
         db.Base.metadata.create_all(db.engine)
 
         # fill with data
-        from mindsdb.interfaces.database.integrations import integration_controller
+        from okapi.interfaces.database.integrations import integration_controller
         integration_controller.create_permanent_integrations()
 
         r = db.Integration(name="dummy_data", data={'db_path': self._dummy_db_path}, engine="dummy_data")
@@ -212,19 +212,19 @@ class BaseExecutorTest(BaseUnitTest):
         import_dummy_llm=False,
     ):
         # creates executor instance with mocked model_interface
-        from mindsdb.api.executor.controllers.session_controller import (
+        from okapi.api.executor.controllers.session_controller import (
             SessionController,
         )
-        from mindsdb.api.executor.command_executor import (
+        from okapi.api.executor.command_executor import (
             ExecuteCommands,
         )
         # clear cache of previous test case to apply mocks of current test case
-        from mindsdb.integrations.libs.process_cache import process_cache
+        from okapi.integrations.libs.process_cache import process_cache
         process_cache.cache = {}
-        from mindsdb.interfaces.database.integrations import integration_controller
-        from mindsdb.interfaces.file.file_controller import FileController
-        from mindsdb.interfaces.model.model_controller import ModelController
-        from mindsdb.utilities.context import context as ctx
+        from okapi.interfaces.database.integrations import integration_controller
+        from okapi.interfaces.file.file_controller import FileController
+        from okapi.interfaces.model.model_controller import ModelController
+        from okapi.utilities.context import context as ctx
 
         self.file_controller = FileController()
 
@@ -306,8 +306,8 @@ class BaseExecutorTest(BaseUnitTest):
         self.db.session.add(r)
         self.db.session.commit()
 
-        from mindsdb.integrations.libs.response import RESPONSE_TYPE
-        from mindsdb.integrations.libs.response import HandlerResponse as Response
+        from okapi.integrations.libs.response import RESPONSE_TYPE
+        from okapi.integrations.libs.response import HandlerResponse as Response
 
         def handler_response(df, affected_rows: None | int = None):
             response = Response(RESPONSE_TYPE.TABLE, df, affected_rows=affected_rows)

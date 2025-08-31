@@ -1,5 +1,5 @@
 import pandas as pd
-from mindsdb.integrations.libs.base import BaseMLEngine
+from okapi.integrations.libs.base import BaseMLEngine
 
 
 class DummyHandler(BaseMLEngine):

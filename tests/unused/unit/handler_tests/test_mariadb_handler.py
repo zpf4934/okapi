@@ -6,9 +6,9 @@ import tarfile
 import pytest
 import docker
 
-from mindsdb.integrations.handlers.mariadb_handler.mariadb_handler import MariaDBHandler
-from mindsdb.api.executor.data_types.response_type import RESPONSE_TYPE
-from mindsdb.utilities.fs import safe_extract
+from okapi.integrations.handlers.mariadb_handler.mariadb_handler import MariaDBHandler
+from okapi.api.executor.data_types.response_type import RESPONSE_TYPE
+from okapi.utilities.fs import safe_extract
 
 HANDLER_KWARGS = {
     "connection_data": {

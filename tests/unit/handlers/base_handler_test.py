@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from unittest.mock import MagicMock, Mock
 
-from mindsdb.integrations.libs.response import (
+from okapi.integrations.libs.response import (
     HandlerResponse as Response,
     HandlerStatusResponse as StatusResponse,
 )

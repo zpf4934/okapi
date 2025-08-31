@@ -1,6 +1,6 @@
 import pytest
 
-from mindsdb.utilities.sql import clear_sql
+from okapi.utilities.sql import clear_sql
 
 test_cases = [
     [

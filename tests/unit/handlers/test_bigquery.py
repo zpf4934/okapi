@@ -4,13 +4,13 @@ from collections import OrderedDict
 from unittest.mock import patch, MagicMock
 from google.api_core.exceptions import BadRequest
 
-from mindsdb.integrations.libs.response import (
+from okapi.integrations.libs.response import (
     HandlerResponse as Response,
     HandlerStatusResponse as StatusResponse,
 )
 
 try:
-    from mindsdb.integrations.handlers.bigquery_handler.bigquery_handler import BigQueryHandler
+    from okapi.integrations.handlers.bigquery_handler.bigquery_handler import BigQueryHandler
 except ImportError:
     pytestmark = pytest.mark.skip("Bigquery handler not installed")
 

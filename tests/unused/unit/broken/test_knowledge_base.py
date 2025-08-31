@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from mindsdb_sql_parser import parse_sql
 
-from mindsdb.interfaces.storage.db import KnowledgeBase
+from okapi.interfaces.storage.db import KnowledgeBase
 
 from tests.unit.executor_test_base import BaseExecutorTest
 

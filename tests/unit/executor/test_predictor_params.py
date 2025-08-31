@@ -4,7 +4,7 @@ import pandas as pd
 
 from mindsdb_sql_parser import parse_sql
 
-from mindsdb.api.mysql.mysql_proxy.utilities.lightwood_dtype import dtype
+from okapi.api.mysql.mysql_proxy.utilities.lightwood_dtype import dtype
 
 from tests.unit.executor_test_base import BaseExecutorMockPredictor
 

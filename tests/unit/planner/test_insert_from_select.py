@@ -10,10 +10,10 @@ from mindsdb_sql_parser.ast import (
 )
 import pandas as pd
 
-from mindsdb.api.executor.planner import plan_query
-from mindsdb.api.executor.planner.query_plan import QueryPlan
-from mindsdb.api.executor.planner.step_result import Result
-from mindsdb.api.executor.planner.steps import (
+from okapi.api.executor.planner import plan_query
+from okapi.api.executor.planner.query_plan import QueryPlan
+from okapi.api.executor.planner.step_result import Result
+from okapi.api.executor.planner.steps import (
     FetchDataframeStep,
     InsertToTable,
     QueryStep,

@@ -10,7 +10,7 @@ import requests
 import mysql.connector
 import pandas as pd
 
-from mindsdb.api.mysql.mysql_proxy.libs.constants.mysql import DATA_C_TYPE_MAP, MYSQL_DATA_TYPE
+from okapi.api.mysql.mysql_proxy.libs.constants.mysql import DATA_C_TYPE_MAP, MYSQL_DATA_TYPE
 
 from tests.integration.conftest import MYSQL_API_ROOT, HTTP_API_ROOT
 

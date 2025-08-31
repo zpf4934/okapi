@@ -6,7 +6,7 @@ import numpy as np
 from mindsdb_sql_parser import parse_sql
 
 
-from mindsdb.integrations.handlers.autokeras_handler.autokeras_handler import (
+from okapi.integrations.handlers.autokeras_handler.autokeras_handler import (
     format_categorical_preds,
 )
 from tests.unit.executor_test_base import BaseExecutorTest

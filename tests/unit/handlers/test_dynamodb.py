@@ -8,12 +8,12 @@ from mindsdb_sql_parser.ast.select.star import Star
 from mindsdb_sql_parser.ast.select.identifier import Identifier
 
 from base_handler_test import BaseHandlerTestSetup
-from mindsdb.integrations.libs.response import (
+from okapi.integrations.libs.response import (
     HandlerResponse as Response,
     HandlerStatusResponse as StatusResponse,
     RESPONSE_TYPE
 )
-from mindsdb.integrations.handlers.dynamodb_handler.dynamodb_handler import DynamoDBHandler
+from okapi.integrations.handlers.dynamodb_handler.dynamodb_handler import DynamoDBHandler
 
 
 class TestDynamoDBHandler(BaseHandlerTestSetup, unittest.TestCase):

@@ -1,12 +1,12 @@
-from mindsdb.integrations.utilities.sql_utils import KeywordSearchArgs, FilterCondition
+from okapi.integrations.utilities.sql_utils import KeywordSearchArgs, FilterCondition
 import pytest
 from unittest.mock import patch, MagicMock
 from mindsdb_sql_parser import parse_sql
 import pandas as pd
 
 # Assume the code you provided is in a file named 'kb_table.py'
-from mindsdb.interfaces.knowledge_base.controller import KnowledgeBaseTable
-from mindsdb.integrations.libs.keyword_search_base import KeywordSearchBase
+from okapi.interfaces.knowledge_base.controller import KnowledgeBaseTable
+from okapi.integrations.libs.keyword_search_base import KeywordSearchBase
 
 
 class MockVectorStoreHandler(KeywordSearchBase):

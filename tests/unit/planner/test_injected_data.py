@@ -3,10 +3,10 @@ import copy
 from mindsdb_sql_parser.ast import (Identifier, Select, Join, Constant, Star, Data, BinaryOperation)
 from mindsdb_sql_parser.utils import JoinType
 
-from mindsdb.api.executor.planner import plan_query
-from mindsdb.api.executor.planner.query_plan import QueryPlan
-from mindsdb.api.executor.planner.step_result import Result
-from mindsdb.api.executor.planner.steps import (DataStep, JoinStep, ApplyPredictorStep, SubSelectStep, QueryStep)
+from okapi.api.executor.planner import plan_query
+from okapi.api.executor.planner.query_plan import QueryPlan
+from okapi.api.executor.planner.step_result import Result
+from okapi.api.executor.planner.steps import (DataStep, JoinStep, ApplyPredictorStep, SubSelectStep, QueryStep)
 
 
 class TestInjectedData:

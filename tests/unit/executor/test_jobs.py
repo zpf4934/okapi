@@ -10,7 +10,7 @@ from tests.unit.executor_test_base import BaseExecutorDummyML
 
 @pytest.fixture(scope="class")
 def scheduler():
-    from mindsdb.interfaces.jobs.scheduler import Scheduler
+    from okapi.interfaces.jobs.scheduler import Scheduler
     scheduler_ = Scheduler({})
 
     yield scheduler_

@@ -1,6 +1,6 @@
 import os
 
-from mindsdb.api.executor.data_types.response_type import RESPONSE_TYPE
+from okapi.api.executor.data_types.response_type import RESPONSE_TYPE
 from tests.integration.utils.http_test_helpers import HTTPHelperMixin
 
 

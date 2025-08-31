@@ -7,12 +7,12 @@ from mindsdb_sql_parser.ast import (
 )
 from mindsdb_sql_parser import parse_sql
 
-from mindsdb.api.executor.planner.exceptions import PlanningException
-from mindsdb.api.executor.planner import plan_query
-from mindsdb.api.executor.planner.query_plan import QueryPlan
-from mindsdb.api.executor.planner.query_planner import MINDSDB_SQL_FUNCTIONS
-from mindsdb.api.executor.planner.step_result import Result
-from mindsdb.api.executor.planner.steps import (
+from okapi.api.executor.planner.exceptions import PlanningException
+from okapi.api.executor.planner import plan_query
+from okapi.api.executor.planner.query_plan import QueryPlan
+from okapi.api.executor.planner.query_planner import MINDSDB_SQL_FUNCTIONS
+from okapi.api.executor.planner.step_result import Result
+from okapi.api.executor.planner.steps import (
     FetchDataframeStep,
     CreateTableStep, SubSelectStep,
     UpdateToTable, DeleteStep

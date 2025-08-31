@@ -10,7 +10,7 @@ import shutil
 from langchain_community.vectorstores import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from mindsdb.integrations.utilities.rag.settings import (
+from okapi.integrations.utilities.rag.settings import (
     RAGPipelineModel,
     RetrieverType,
     SearchKwargs,
@@ -19,7 +19,7 @@ from mindsdb.integrations.utilities.rag.settings import (
     DEFAULT_LLM_MODEL,
     DEFAULT_LLM_ENDPOINT
 )
-from mindsdb.integrations.utilities.rag.pipelines.rag import LangChainRAGPipeline
+from okapi.integrations.utilities.rag.pipelines.rag import LangChainRAGPipeline
 
 requires_openai = pytest.mark.skipif(
     not os.getenv("OPENAI_API_KEY"),

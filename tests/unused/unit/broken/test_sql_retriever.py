@@ -8,11 +8,11 @@ from langchain_core.outputs.llm_result import LLMResult
 from langchain_core.retrievers import BaseRetriever
 from langchain_openai.chat_models.base import ChatOpenAI
 
-from mindsdb.api.executor.data_types.response_type import RESPONSE_TYPE
-from mindsdb.integrations.libs.response import HandlerResponse
-from mindsdb.integrations.libs.vectordatabase_handler import DistanceFunction, VectorStoreHandler
-from mindsdb.integrations.utilities.rag.retrievers.sql_retriever import SQLRetriever
-from mindsdb.integrations.utilities.rag.settings import DEFAULT_METADATA_FILTERS_PROMPT_TEMPLATE, DEFAULT_SEMANTIC_PROMPT_TEMPLATE, ColumnSchema, MetadataSchema, SearchKwargs
+from okapi.api.executor.data_types.response_type import RESPONSE_TYPE
+from okapi.integrations.libs.response import HandlerResponse
+from okapi.integrations.libs.vectordatabase_handler import DistanceFunction, VectorStoreHandler
+from okapi.integrations.utilities.rag.retrievers.sql_retriever import SQLRetriever
+from okapi.integrations.utilities.rag.settings import DEFAULT_METADATA_FILTERS_PROMPT_TEMPLATE, DEFAULT_SEMANTIC_PROMPT_TEMPLATE, ColumnSchema, MetadataSchema, SearchKwargs
 
 
 class TestSQLRetriever:

@@ -1,10 +1,10 @@
 import pytest
 
-from mindsdb.integrations.handlers.openai_handler.openai_handler import OpenAIHandler
-from mindsdb.integrations.handlers.statsforecast_handler.statsforecast_handler import (
+from okapi.integrations.handlers.openai_handler.openai_handler import OpenAIHandler
+from okapi.integrations.handlers.statsforecast_handler.statsforecast_handler import (
     StatsForecastHandler,
 )
-from mindsdb.integrations.libs.base import ArgProbeMixin
+from okapi.integrations.libs.base import ArgProbeMixin
 
 """
 Tests for the arg probing mixin

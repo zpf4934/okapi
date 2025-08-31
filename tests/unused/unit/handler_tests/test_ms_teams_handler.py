@@ -7,10 +7,10 @@ from mindsdb_sql_parser.ast import Constant, BinaryOperation
 from mindsdb_sql_parser.ast.select.star import Star
 from mindsdb_sql_parser.ast.select.identifier import Identifier
 
-from mindsdb.integrations.handlers.ms_teams_handler.ms_teams_handler import MSTeamsHandler
-from mindsdb.integrations.handlers.ms_teams_handler.settings import ms_teams_handler_config
-from mindsdb.integrations.handlers.ms_teams_handler.ms_graph_api_teams_client import MSGraphAPITeamsClient
-from mindsdb.integrations.handlers.ms_teams_handler.ms_teams_tables import ChatsTable, ChatMessagesTable, ChannelsTable, ChannelMessagesTable
+from okapi.integrations.handlers.ms_teams_handler.ms_teams_handler import MSTeamsHandler
+from okapi.integrations.handlers.ms_teams_handler.settings import ms_teams_handler_config
+from okapi.integrations.handlers.ms_teams_handler.ms_graph_api_teams_client import MSGraphAPITeamsClient
+from okapi.integrations.handlers.ms_teams_handler.ms_teams_tables import ChatsTable, ChatMessagesTable, ChannelsTable, ChannelMessagesTable
 
 
 class TestMSGraphAPITeamsClient(unittest.TestCase):

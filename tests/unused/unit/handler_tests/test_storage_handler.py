@@ -1,7 +1,7 @@
 import unittest
 
-from mindsdb.utilities.config import Config
-from mindsdb.integrations.libs.storage_handler import RedisStorageHandler, SqliteStorageHandler
+from okapi.utilities.config import Config
+from okapi.integrations.libs.storage_handler import RedisStorageHandler, SqliteStorageHandler
 
 
 class StorageHandlerTest(unittest.TestCase):

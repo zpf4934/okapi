@@ -7,11 +7,11 @@ from mindsdb_sql_parser.ast import Select, Star, Identifier, Join, Constant, Bin
 from mindsdb_sql_parser.ast.mindsdb import Latest
 from mindsdb_sql_parser.utils import JoinType
 
-from mindsdb.api.executor.planner.exceptions import PlanningException
-from mindsdb.api.executor.planner import plan_query
-from mindsdb.api.executor.planner.query_plan import QueryPlan
-from mindsdb.api.executor.planner.step_result import Result
-from mindsdb.api.executor.planner.steps import (
+from okapi.api.executor.planner.exceptions import PlanningException
+from okapi.api.executor.planner import plan_query
+from okapi.api.executor.planner.query_plan import QueryPlan
+from okapi.api.executor.planner.step_result import Result
+from okapi.api.executor.planner.steps import (
     JoinStep,
     SaveToTable,
     ProjectStep,

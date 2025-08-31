@@ -9,8 +9,8 @@ from mindsdb_sql_parser.ast import Select, Identifier, Star, Constant
 import pandas as pd
 
 from base_handler_test import BaseHandlerTestSetup
-from mindsdb.integrations.handlers.s3_handler.s3_handler import S3Handler
-from mindsdb.integrations.libs.response import (
+from okapi.integrations.handlers.s3_handler.s3_handler import S3Handler
+from okapi.integrations.libs.response import (
     HandlerResponse as Response,
     HandlerStatusResponse as StatusResponse,
     RESPONSE_TYPE

@@ -4,8 +4,8 @@ from unittest.mock import Mock
 import pandas as pd
 from mindsdb_sql_parser import parse_sql
 
-from mindsdb.integrations.handlers.webz_handler.webz_handler import WebzHandler
-from mindsdb.integrations.handlers.webz_handler.webz_tables import (
+from okapi.integrations.handlers.webz_handler.webz_handler import WebzHandler
+from okapi.integrations.handlers.webz_handler.webz_tables import (
     WebzPostsTable,
     WebzReviewsTable,
 )

@@ -1,7 +1,7 @@
 import inspect
 
-from mindsdb.api.executor.planner import query_planner
-from mindsdb.api.executor.planner import steps
+from okapi.api.executor.planner import query_planner
+from okapi.api.executor.planner import steps
 
 from tests.unit.planner import test_integration_select
 from tests.unit.planner import test_join_predictor

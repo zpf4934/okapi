@@ -8,11 +8,11 @@ import pytest
 from flask.testing import FlaskClient
 from flask.app import Flask
 
-from mindsdb.api.http.initialize import initialize_app
-from mindsdb.migrations import migrate
-from mindsdb.interfaces.storage import db
-from mindsdb.utilities.config import config
-from mindsdb.integrations.libs.process_cache import process_cache
+from okapi.api.http.initialize import initialize_app
+from okapi.migrations import migrate
+from okapi.interfaces.storage import db
+from okapi.utilities.config import config
+from okapi.integrations.libs.process_cache import process_cache
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -81,7 +81,7 @@ def create_demo_db(client: FlaskClient):
 
 
 def create_dummy_ml(client: FlaskClient):
-    from mindsdb.interfaces.database.integrations import integration_controller
+    from okapi.interfaces.database.integrations import integration_controller
 
     test_handler_path = Path(__file__).parents[2]
     sys.path.append(str(test_handler_path))

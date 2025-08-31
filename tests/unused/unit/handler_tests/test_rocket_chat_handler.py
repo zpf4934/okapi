@@ -1,7 +1,7 @@
-from mindsdb.integrations.handlers.rocket_chat_handler.rocket_chat_tables import (
+from okapi.integrations.handlers.rocket_chat_handler.rocket_chat_tables import (
     RocketChatMessagesTable,
 )
-from mindsdb.integrations.handlers.rocket_chat_handler.rocket_chat_handler import (
+from okapi.integrations.handlers.rocket_chat_handler.rocket_chat_handler import (
     RocketChatHandler,
 )
 from mindsdb_sql_parser import ast

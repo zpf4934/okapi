@@ -3,8 +3,8 @@ from http import HTTPStatus
 import pytest
 from unittest.mock import patch, MagicMock
 
-from mindsdb.api.mysql.mysql_proxy.mysql_proxy import SQLAnswer
-from mindsdb.api.executor.data_types.response_type import RESPONSE_TYPE
+from okapi.api.mysql.mysql_proxy.mysql_proxy import SQLAnswer
+from okapi.api.executor.data_types.response_type import RESPONSE_TYPE
 
 
 def test_prepare(client):

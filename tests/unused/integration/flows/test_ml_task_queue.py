@@ -4,8 +4,8 @@ import os
 import pytest
 from walrus import Database
 
-from mindsdb.api.executor.data_types.response_type import RESPONSE_TYPE
-from mindsdb.utilities.ml_task_queue.const import TASKS_STREAM_NAME
+from okapi.api.executor.data_types.response_type import RESPONSE_TYPE
+from okapi.utilities.ml_task_queue.const import TASKS_STREAM_NAME
 
 from tests.integration.utils.http_test_helpers import HTTPHelperMixin
 from tests.integration.conftest import HTTP_API_ROOT

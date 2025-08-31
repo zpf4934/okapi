@@ -7,10 +7,10 @@ import os
 import psycopg2
 import pytest
 
-from mindsdb.api.http.initialize import initialize_app
-from mindsdb.migrations import migrate
-from mindsdb.interfaces.storage import db
-from mindsdb.utilities.config import Config
+from okapi.api.http.initialize import initialize_app
+from okapi.migrations import migrate
+from okapi.interfaces.storage import db
+from okapi.utilities.config import Config
 
 # Should match table name in data/seed.sql
 TEST_TABLE_NAME = 'items'

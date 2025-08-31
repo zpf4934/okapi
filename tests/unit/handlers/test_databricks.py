@@ -3,14 +3,14 @@ import pytest
 
 try:
     from databricks.sql import RequestError
-    from mindsdb.integrations.handlers.databricks_handler.databricks_handler import DatabricksHandler
+    from okapi.integrations.handlers.databricks_handler.databricks_handler import DatabricksHandler
 except ImportError:
     pytestmark = pytest.mark.skip("Databricks handler not installed")
 
 from unittest.mock import patch, MagicMock, Mock
 from collections import OrderedDict
 
-from mindsdb.integrations.libs.response import (
+from okapi.integrations.libs.response import (
     HandlerResponse as Response,
     HandlerStatusResponse as StatusResponse,
 )

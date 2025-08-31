@@ -6,7 +6,7 @@ from mindsdb_sql_parser import parse_sql
 
 # How to run:
 #   env PYTHONPATH=./ pytest tests/unit/test_merlion_handler.py
-from mindsdb.integrations.handlers.merlion_handler.adapters import DefaultForecasterAdapter, SarimaForecasterAdapter, \
+from okapi.integrations.handlers.merlion_handler.adapters import DefaultForecasterAdapter, SarimaForecasterAdapter, \
     ProphetForecasterAdapter, MSESForecasterAdapter, IsolationForestDetectorAdapter, \
     WindStatsDetectorAdapter, ProphetDetectorAdapter
 from ..executor_test_base import BaseExecutorTest

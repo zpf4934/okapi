@@ -4,7 +4,7 @@ from unittest.mock import patch
 from mindsdb_sql_parser import parse_sql
 
 from tests.unit.executor_test_base import BaseExecutorTest
-from mindsdb.integrations.handlers.anomaly_detection_handler.anomaly_detection_handler import (
+from okapi.integrations.handlers.anomaly_detection_handler.anomaly_detection_handler import (
     choose_model,
     preprocess_data,
 )

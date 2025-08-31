@@ -29,7 +29,7 @@ class TestHandlerMetrics(BaseExecutorDummyML):
                JOIN proj.task_model as m
         ''')
         # Import here so we don't reuse registry across test functions.
-        from mindsdb.metrics import metrics
+        from okapi.metrics import metrics
         query_time_metric = list(metrics.INTEGRATION_HANDLER_QUERY_TIME.collect())[0]
         query_size_metric = list(metrics.INTEGRATION_HANDLER_RESPONSE_SIZE.collect())[0]
         assert len(query_time_metric.samples) == 3

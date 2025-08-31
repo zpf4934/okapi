@@ -9,8 +9,8 @@ import os
 from pymongo import MongoClient
 from mindsdb_sql_parser import parse_sql
 
-from mindsdb.api.executor.data_types.answer import ExecuteAnswer
-from mindsdb.api.executor.sql_query.result_set import Column, ResultSet
+from okapi.api.executor.data_types.answer import ExecuteAnswer
+from okapi.api.executor.sql_query.result_set import Column, ResultSet
 
 # How to run:
 #  env PYTHONPATH=./ pytest tests/unit/test_mongodb_server.py
@@ -42,7 +42,7 @@ class TestMongoDBServer(BaseUnitTest):
 
             os.environ['MINDSDB_CONFIG_PATH'] = cfg_file
 
-            from mindsdb.api.mongo.server import MongoServer
+            from okapi.api.mongo.server import MongoServer
 
             server = MongoServer(config)
             server_thread = threading.Thread(

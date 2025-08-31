@@ -3,10 +3,10 @@ import yaml
 from langchain_core.documents import Document
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-from mindsdb.integrations.utilities.rag.rag_pipeline_builder import RAG
+from okapi.integrations.utilities.rag.rag_pipeline_builder import RAG
 from pathlib import Path
 
-from mindsdb.integrations.utilities.rag.settings import DEFAULT_LLM_MODEL, RAGPipelineModel
+from okapi.integrations.utilities.rag.settings import DEFAULT_LLM_MODEL, RAGPipelineModel
 
 DEFAULT_LLM = ChatOpenAI(model_name=DEFAULT_LLM_MODEL, temperature=0)
 DEFAULT_EMBEDDINGS = OpenAIEmbeddings()

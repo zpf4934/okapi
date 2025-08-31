@@ -10,12 +10,12 @@ from pymongo.errors import InvalidURI, OperationFailure
 import pymongo.results
 
 from base_handler_test import BaseHandlerTestSetup
-from mindsdb.integrations.libs.response import (
+from okapi.integrations.libs.response import (
     HandlerResponse as Response,
     HandlerStatusResponse as StatusResponse,
     RESPONSE_TYPE
 )
-from mindsdb.integrations.handlers.mongodb_handler.mongodb_handler import MongoDBHandler
+from okapi.integrations.handlers.mongodb_handler.mongodb_handler import MongoDBHandler
 
 
 class TestMongoDBHandler(BaseHandlerTestSetup, unittest.TestCase):

@@ -8,7 +8,7 @@ from unittest.mock import patch
 from mindsdb_sql_parser import parse_sql
 
 from tests.unit.executor_test_base import BaseExecutorTest
-from mindsdb.integrations.handlers.mlflow_handler.mlflow_handler import MLflowHandler
+from okapi.integrations.handlers.mlflow_handler.mlflow_handler import MLflowHandler
 
 
 # TODO: fix patches

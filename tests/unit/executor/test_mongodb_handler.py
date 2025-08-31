@@ -1,8 +1,8 @@
 import unittest
 from mindsdb_sql_parser import parse_sql
 
-from mindsdb.integrations.handlers.mongodb_handler.utils.mongodb_render import MongodbRender
-from mindsdb.api.mongo.utilities.mongodb_parser import MongodbParser
+from okapi.integrations.handlers.mongodb_handler.utils.mongodb_render import MongodbRender
+from okapi.api.mongo.utilities.mongodb_parser import MongodbParser
 
 # How to run:
 #  env PYTHONPATH=./ pytest tests/unit/test_mongodb_handler.py

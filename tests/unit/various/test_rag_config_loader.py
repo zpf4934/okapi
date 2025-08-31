@@ -1,9 +1,9 @@
 from unittest.mock import Mock
-from mindsdb.integrations.utilities.rag.settings import (
+from okapi.integrations.utilities.rag.settings import (
     RetrieverType, MultiVectorRetrieverMode, SearchType,
     RAGPipelineModel, Embeddings
 )
-from mindsdb.integrations.utilities.rag.config_loader import load_rag_config
+from okapi.integrations.utilities.rag.config_loader import load_rag_config
 
 
 def test_load_rag_config_empty():

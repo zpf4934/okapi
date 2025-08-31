@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import Mock, patch, AsyncMock
-from mindsdb.interfaces.knowledge_base.preprocessing.models import (
+from okapi.interfaces.knowledge_base.preprocessing.models import (
     Document,
     TextChunkingConfig,
     ContextualConfig,
@@ -16,7 +16,7 @@ with patch.dict(
         "langchain_openai": Mock(),
     },
 ):
-    from mindsdb.interfaces.knowledge_base.preprocessing.document_preprocessor import (
+    from okapi.interfaces.knowledge_base.preprocessing.document_preprocessor import (
         DocumentPreprocessor,
         TextChunkingPreprocessor,
         ContextualPreprocessor,
@@ -26,7 +26,7 @@ with patch.dict(
 class TestDocumentPreprocessor:
     def test_deterministic_id_generation(self):
         """Test that ID generation is deterministic for same content"""
-        from mindsdb.interfaces.knowledge_base.utils import generate_document_id
+        from okapi.interfaces.knowledge_base.utils import generate_document_id
 
         # Same content should generate same ID
         content = "test content"
@@ -82,7 +82,7 @@ class TestDocumentPreprocessor:
 
     def test_chunk_overlap(self):
         """Test chunk overlap"""
-        from mindsdb.interfaces.knowledge_base.utils import generate_document_id
+        from okapi.interfaces.knowledge_base.utils import generate_document_id
 
         config = TextChunkingConfig(chunk_size=10, chunk_overlap=5)
         preprocessor = TextChunkingPreprocessor(config)
@@ -103,7 +103,7 @@ class TestDocumentPreprocessor:
 
     def test_standard_chunking_strategy(self):
         """Test standard chunking strategy with different overlap values"""
-        from mindsdb.interfaces.knowledge_base.utils import generate_document_id
+        from okapi.interfaces.knowledge_base.utils import generate_document_id
 
         content = " ".join(["word"] * 30)
         doc_id = generate_document_id(content, "test_column")
@@ -215,7 +215,7 @@ class TestDocumentPreprocessor:
 
 def test_document_id_generation():
     """Test the new document ID generation logic"""
-    from mindsdb.interfaces.knowledge_base.utils import generate_document_id
+    from okapi.interfaces.knowledge_base.utils import generate_document_id
 
     preprocessor = TextChunkingPreprocessor()
 
@@ -253,7 +253,7 @@ def test_document_id_generation():
 
 def test_metadata_preservation():
     """Test that metadata is preserved during processing"""
-    from mindsdb.interfaces.knowledge_base.utils import generate_document_id
+    from okapi.interfaces.knowledge_base.utils import generate_document_id
 
     preprocessor = TextChunkingPreprocessor()
     metadata = {"key": "value", "content_column": "test_column"}
@@ -269,7 +269,7 @@ def test_metadata_preservation():
 
 def test_content_column_handling():
     """Test handling of content column in metadata"""
-    from mindsdb.interfaces.knowledge_base.utils import generate_document_id
+    from okapi.interfaces.knowledge_base.utils import generate_document_id
 
     preprocessor = TextChunkingPreprocessor()
     content = "Test content"
@@ -293,7 +293,7 @@ def test_provided_id_handling():
 
 def test_empty_content_handling():
     """Test handling of empty content"""
-    from mindsdb.interfaces.knowledge_base.utils import generate_document_id
+    from okapi.interfaces.knowledge_base.utils import generate_document_id
 
     preprocessor = TextChunkingPreprocessor()
     content = ""
@@ -305,7 +305,7 @@ def test_empty_content_handling():
 
 def test_whitespace_content_handling():
     """Test handling of whitespace-only content"""
-    from mindsdb.interfaces.knowledge_base.utils import generate_document_id
+    from okapi.interfaces.knowledge_base.utils import generate_document_id
 
     preprocessor = TextChunkingPreprocessor()
     content = "   \n   \t   "
@@ -325,7 +325,7 @@ def test_whitespace_content_handling():
 )
 def test_source_metadata(content, metadata, expected_source):
     """Test source metadata is correctly set"""
-    from mindsdb.interfaces.knowledge_base.utils import generate_document_id
+    from okapi.interfaces.knowledge_base.utils import generate_document_id
 
     preprocessor = TextChunkingPreprocessor()
     doc_id = generate_document_id(content, "test_column")

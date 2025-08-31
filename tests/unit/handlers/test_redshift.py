@@ -5,11 +5,11 @@ import numpy as np
 import pandas as pd
 import psycopg
 
-from mindsdb.integrations.libs.response import (
+from okapi.integrations.libs.response import (
     HandlerResponse as Response,
     RESPONSE_TYPE
 )
-from mindsdb.integrations.handlers.redshift_handler.redshift_handler import RedshiftHandler
+from okapi.integrations.handlers.redshift_handler.redshift_handler import RedshiftHandler
 from test_postgres import TestPostgresHandler
 
 

@@ -6,7 +6,7 @@ from langchain_core.retrievers import BaseRetriever
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage
 
-from mindsdb.integrations.utilities.rag.retrievers import MultiHopRetriever
+from okapi.integrations.utilities.rag.retrievers import MultiHopRetriever
 
 
 # Simple template for testing

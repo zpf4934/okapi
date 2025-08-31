@@ -1,8 +1,8 @@
-from mindsdb.integrations.handlers.eventbrite_handler.eventbrite_handler import (
+from okapi.integrations.handlers.eventbrite_handler.eventbrite_handler import (
     EventbriteHandler,
 )
 
-from mindsdb.integrations.handlers.eventbrite_handler.eventbrite_handler import (
+from okapi.integrations.handlers.eventbrite_handler.eventbrite_handler import (
     CategoryInfoTable,
     EventDetailsTable,
 )

@@ -52,7 +52,7 @@ class TestModels(BaseExecutorDummyML):
         assert resp['param'][0] == '"a"'
 
     def test_create_validation(self):
-        from mindsdb.integrations.libs.ml_exec_base import MLEngineException
+        from okapi.integrations.libs.ml_exec_base import MLEngineException
         with pytest.raises(MLEngineException):
             self.run_sql(
                 '''

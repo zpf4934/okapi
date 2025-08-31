@@ -1,4 +1,4 @@
-from mindsdb.integrations.utilities.rag.loaders.file_loader import FileLoader
+from okapi.integrations.utilities.rag.loaders.file_loader import FileLoader
 
 
 def test_load_pdf():

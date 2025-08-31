@@ -8,15 +8,15 @@ import datetime
 
 try:
     from pymssql import OperationalError
-    from mindsdb.integrations.handlers.mssql_handler.mssql_handler import SqlServerHandler
+    from okapi.integrations.handlers.mssql_handler.mssql_handler import SqlServerHandler
 except ImportError:
     pytestmark = pytest.mark.skip("MSSQL handler not installed")
 
 from pandas import DataFrame
 
 from base_handler_test import BaseDatabaseHandlerTest
-from mindsdb.integrations.libs.response import HandlerResponse as Response, INF_SCHEMA_COLUMNS_NAMES_SET, RESPONSE_TYPE
-from mindsdb.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE
+from okapi.integrations.libs.response import HandlerResponse as Response, INF_SCHEMA_COLUMNS_NAMES_SET, RESPONSE_TYPE
+from okapi.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE
 
 
 class TestMSSQLHandler(BaseDatabaseHandlerTest, unittest.TestCase):

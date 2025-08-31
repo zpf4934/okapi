@@ -5,9 +5,9 @@ from decimal import Decimal
 import pytest
 from pandas import DataFrame, NA, Timestamp
 
-from mindsdb.api.executor.sql_query.result_set import ResultSet
-from mindsdb.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE, DATA_C_TYPE_MAP
-from mindsdb.api.mysql.mysql_proxy.utilities.dump import dump_result_set_to_mysql
+from okapi.api.executor.sql_query.result_set import ResultSet
+from okapi.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE, DATA_C_TYPE_MAP
+from okapi.api.mysql.mysql_proxy.utilities.dump import dump_result_set_to_mysql
 
 
 # Test cases without specifying column's mysql_type.

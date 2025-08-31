@@ -3,10 +3,10 @@ import json
 
 import pandas as pd
 
-from mindsdb.interfaces.knowledge_base.preprocessing.models import (
+from okapi.interfaces.knowledge_base.preprocessing.models import (
     Document,
 )
-from mindsdb.interfaces.knowledge_base.preprocessing.json_chunker import JSONChunkingConfig, JSONChunkingPreprocessor
+from okapi.interfaces.knowledge_base.preprocessing.json_chunker import JSONChunkingConfig, JSONChunkingPreprocessor
 
 
 class TestJSONChunker:

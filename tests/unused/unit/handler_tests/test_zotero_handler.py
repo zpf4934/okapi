@@ -3,8 +3,8 @@ from unittest.mock import Mock, patch
 import pandas as pd
 from mindsdb_sql_parser import ast
 from mindsdb_sql_parser import parse_sql
-from mindsdb.integrations.handlers.zotero_handler.zotero_handler import ZoteroHandler
-from mindsdb.integrations.handlers.zotero_handler.zotero_tables import AnnotationsTable
+from okapi.integrations.handlers.zotero_handler.zotero_handler import ZoteroHandler
+from okapi.integrations.handlers.zotero_handler.zotero_tables import AnnotationsTable
 
 
 class AnnotationsTableTest(unittest.TestCase):

@@ -5,7 +5,7 @@ from mindsdb_sql_parser.ast import (
     Identifier, Select, Star, Constant, Tuple, BinaryOperation, CreateTable, TableColumn, Insert
 )
 from mindsdb_sql_parser import parse_sql
-from mindsdb.utilities.render.sqlalchemy_render import SqlalchemyRender
+from okapi.utilities.render.sqlalchemy_render import SqlalchemyRender
 
 
 class TestRender:

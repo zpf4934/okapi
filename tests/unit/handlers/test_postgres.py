@@ -15,9 +15,9 @@ from pandas import DataFrame
 from pandas.api import types as pd_types
 
 from base_handler_test import BaseDatabaseHandlerTest, MockCursorContextManager
-from mindsdb.integrations.handlers.postgres_handler.postgres_handler import PostgresHandler
-from mindsdb.integrations.libs.response import HandlerResponse as Response, RESPONSE_TYPE
-from mindsdb.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE
+from okapi.integrations.handlers.postgres_handler.postgres_handler import PostgresHandler
+from okapi.integrations.libs.response import HandlerResponse as Response, RESPONSE_TYPE
+from okapi.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE
 
 
 class ColumnDescription:

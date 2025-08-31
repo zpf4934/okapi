@@ -1,6 +1,6 @@
 import pandas as pd
 from statsforecast.utils import AirPassengersDF
-from mindsdb.integrations.utilities.time_series_utils import (
+from okapi.integrations.utilities.time_series_utils import (
     transform_to_nixtla_df,
     get_results_from_nixtla_df,
     infer_frequency,

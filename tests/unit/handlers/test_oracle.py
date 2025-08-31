@@ -9,7 +9,7 @@ from unittest.mock import patch, MagicMock
 try:
     import oracledb
     from oracledb import DatabaseError
-    from mindsdb.integrations.handlers.oracle_handler.oracle_handler import OracleHandler
+    from okapi.integrations.handlers.oracle_handler.oracle_handler import OracleHandler
 except ImportError:
     pytestmark = pytest.mark.skip("Oracle handler not installed")
 
@@ -17,8 +17,8 @@ import pandas as pd
 from pandas import DataFrame
 
 from base_handler_test import BaseDatabaseHandlerTest
-from mindsdb.integrations.libs.response import HandlerResponse as Response, INF_SCHEMA_COLUMNS_NAMES_SET, RESPONSE_TYPE
-from mindsdb.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE
+from okapi.integrations.libs.response import HandlerResponse as Response, INF_SCHEMA_COLUMNS_NAMES_SET, RESPONSE_TYPE
+from okapi.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE
 
 
 class TestOracleHandler(BaseDatabaseHandlerTest, unittest.TestCase):

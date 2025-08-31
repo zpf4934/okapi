@@ -1,7 +1,7 @@
 import re
 import sys
 
-from mindsdb.__about__ import __version__
+from okapi.__about__ import __version__
 
 # PEP440: https://www.python.org/dev/peps/pep-0440/
 RELEASE_PATTERN = "^\d+(\.\d+)*$"  # noqa: W605

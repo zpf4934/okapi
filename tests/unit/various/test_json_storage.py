@@ -2,12 +2,12 @@ import os
 import unittest
 import tempfile
 
-from mindsdb.interfaces.storage import db  # noqa
-from mindsdb.migrations import migrate  # noqa
-from mindsdb.interfaces.storage.fs import RESOURCE_GROUP
-from mindsdb.interfaces.storage.json import get_json_storage  # noqa
-from mindsdb.utilities.config import config
-from mindsdb.utilities import log
+from okapi.interfaces.storage import db  # noqa
+from okapi.migrations import migrate  # noqa
+from okapi.interfaces.storage.fs import RESOURCE_GROUP
+from okapi.interfaces.storage.json import get_json_storage  # noqa
+from okapi.utilities.config import config
+from okapi.utilities import log
 
 logger = log.getLogger(__name__)
 

@@ -2,8 +2,8 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from mindsdb.interfaces.storage import db
-from mindsdb.interfaces.agents.agents_controller import AgentsController
+from okapi.interfaces.storage import db
+from okapi.interfaces.agents.agents_controller import AgentsController
 
 
 @patch('mindsdb.api.executor.datahub.datanodes.project_datanode.ProjectDataNode')

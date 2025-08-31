@@ -12,12 +12,12 @@ import pytest
 import sys
 
 from tests.unit.executor_test_base import BaseExecutorDummyML
-from mindsdb.interfaces.agents.langchain_agent import SkillData
+from okapi.interfaces.agents.langchain_agent import SkillData
 
 
 @contextmanager
 def task_monitor():
-    from mindsdb.interfaces.tasks.task_monitor import TaskMonitor
+    from okapi.interfaces.tasks.task_monitor import TaskMonitor
 
     monitor = TaskMonitor()
 
@@ -116,7 +116,7 @@ def get_dataset_planets():
 class TestAgent(BaseExecutorDummyML):
     @pytest.mark.slow
     def test_mindsdb_provider(self):
-        from mindsdb.api.executor.exceptions import ExecutorException
+        from okapi.api.executor.exceptions import ExecutorException
 
         agent_response = "how can I help you"
         # model
@@ -641,7 +641,7 @@ class TestAgent(BaseExecutorDummyML):
     # should not be possible to drop demo agent
     def test_drop_demo_agent(self):
         """should not be possible to drop demo agent"""
-        from mindsdb.api.executor.exceptions import ExecutorException
+        from okapi.api.executor.exceptions import ExecutorException
 
         self.run_sql("""
             CREATE AGENT my_demo_agent

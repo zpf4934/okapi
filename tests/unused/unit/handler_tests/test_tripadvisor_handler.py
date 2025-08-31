@@ -1,8 +1,8 @@
-from mindsdb.integrations.handlers.tripadvisor_handler.tripadvisor_handler import (
+from okapi.integrations.handlers.tripadvisor_handler.tripadvisor_handler import (
     TripAdvisorHandler,
 )
 
-from mindsdb.integrations.handlers.tripadvisor_handler.tripadvisor_table import (
+from okapi.integrations.handlers.tripadvisor_handler.tripadvisor_table import (
     SearchLocationTable,
     LocationDetailsTable,
     ReviewsTable,

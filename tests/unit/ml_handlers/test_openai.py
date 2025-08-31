@@ -3,7 +3,7 @@ import unittest
 from collections import OrderedDict
 from unittest.mock import patch, MagicMock
 
-from mindsdb.integrations.handlers.openai_handler.openai_handler import OpenAIHandler
+from okapi.integrations.handlers.openai_handler.openai_handler import OpenAIHandler
 
 
 class TestOpenAI(unittest.TestCase):

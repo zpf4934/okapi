@@ -8,7 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from base_handler_test import BaseDatabaseHandlerTest
 
 try:
-    from mindsdb.integrations.handlers.clickhouse_handler.clickhouse_handler import ClickHouseHandler
+    from okapi.integrations.handlers.clickhouse_handler.clickhouse_handler import ClickHouseHandler
 except ImportError:
     pytestmark = pytest.mark.skip("Clickhouse handler not installed")
 

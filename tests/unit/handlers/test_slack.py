@@ -9,14 +9,14 @@ from mindsdb_sql_parser.ast import BinaryOperation, Constant, Delete, Identifier
 import pandas as pd
 
 from base_handler_test import BaseAPIChatHandlerTest, BaseAPIResourceTestSetup
-from mindsdb.integrations.libs.response import HandlerStatusResponse as StatusResponse, HandlerResponse as Response
-from mindsdb.integrations.utilities.sql_utils import FilterCondition, FilterOperator
+from okapi.integrations.libs.response import HandlerStatusResponse as StatusResponse, HandlerResponse as Response
+from okapi.integrations.utilities.sql_utils import FilterCondition, FilterOperator
 
 try:
     from slack_sdk.errors import SlackApiError
     from slack_sdk.web.slack_response import SlackResponse
-    from mindsdb.integrations.handlers.slack_handler.slack_handler import SlackHandler
-    from mindsdb.integrations.handlers.slack_handler.slack_tables import (
+    from okapi.integrations.handlers.slack_handler.slack_handler import SlackHandler
+    from okapi.integrations.handlers.slack_handler.slack_tables import (
         SlackConversationsTable,
         SlackMessagesTable,
         SlackThreadsTable,

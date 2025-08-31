@@ -5,8 +5,8 @@ from unittest.mock import patch, MagicMock
 import pandas as pd
 
 from base_handler_test import BaseHandlerTestSetup, BaseAPIResourceTestSetup
-from mindsdb.integrations.handlers.confluence_handler.confluence_handler import ConfluenceHandler
-from mindsdb.integrations.handlers.confluence_handler.confluence_tables import (
+from okapi.integrations.handlers.confluence_handler.confluence_handler import ConfluenceHandler
+from okapi.integrations.handlers.confluence_handler.confluence_tables import (
     ConfluenceBlogPostsTable,
     ConfluenceDatabasesTable,
     ConfluencePagesTable,
@@ -14,12 +14,12 @@ from mindsdb.integrations.handlers.confluence_handler.confluence_tables import (
     ConfluenceWhiteboardsTable,
     ConfluenceTasksTable,
 )
-from mindsdb.integrations.libs.response import (
+from okapi.integrations.libs.response import (
     HandlerResponse as Response,
     HandlerStatusResponse as StatusResponse,
     RESPONSE_TYPE
 )
-from mindsdb.integrations.utilities.sql_utils import (
+from okapi.integrations.utilities.sql_utils import (
     FilterCondition,
     FilterOperator
 )

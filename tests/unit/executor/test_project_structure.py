@@ -9,7 +9,7 @@ from tests.unit.executor_test_base import BaseExecutorDummyML
 class TestProjectStructure(BaseExecutorDummyML):
 
     def test_version_managing(self):
-        from mindsdb.utilities.exception import EntityNotExistsError
+        from okapi.utilities.exception import EntityNotExistsError
         # set up
         self.set_data('tasks', pd.DataFrame([
             {'a': 1, 'b': dt.datetime(2020, 1, 1)},

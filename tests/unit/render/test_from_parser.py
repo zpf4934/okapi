@@ -5,8 +5,8 @@ import pytest
 from mindsdb_sql_parser import parse_sql
 from mindsdb_sql_parser.ast import Select, Constant, WindowFunction, Function
 
-from mindsdb.utilities.render.sqlalchemy_render import SqlalchemyRender
-from mindsdb.integrations.utilities.query_traversal import query_traversal
+from okapi.utilities.render.sqlalchemy_render import SqlalchemyRender
+from okapi.integrations.utilities.query_traversal import query_traversal
 
 
 def parse_sql2(sql, dialect="mindsdb"):

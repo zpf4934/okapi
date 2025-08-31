@@ -3,7 +3,7 @@ import pytest
 try:
     import snowflake
     import snowflake.connector
-    from mindsdb.integrations.handlers.snowflake_handler.snowflake_handler import SnowflakeHandler
+    from okapi.integrations.handlers.snowflake_handler.snowflake_handler import SnowflakeHandler
 except ImportError:
     pytestmark = pytest.mark.skip("Snowflake handler not installed")
 
@@ -17,8 +17,8 @@ import pandas as pd
 from pandas import DataFrame
 
 from base_handler_test import BaseDatabaseHandlerTest
-from mindsdb.integrations.libs.response import HandlerResponse as Response, INF_SCHEMA_COLUMNS_NAMES_SET, RESPONSE_TYPE
-from mindsdb.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE
+from okapi.integrations.libs.response import HandlerResponse as Response, INF_SCHEMA_COLUMNS_NAMES_SET, RESPONSE_TYPE
+from okapi.api.mysql.mysql_proxy.libs.constants.mysql import MYSQL_DATA_TYPE
 
 
 class ColumnDescription:

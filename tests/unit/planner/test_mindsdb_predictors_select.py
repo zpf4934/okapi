@@ -1,8 +1,8 @@
 from mindsdb_sql_parser.ast import (Identifier, Select, NullConstant, Constant, Function, BinaryOperation)
 
-from mindsdb.api.executor.planner import plan_query
-from mindsdb.api.executor.planner.query_plan import QueryPlan
-from mindsdb.api.executor.planner.steps import FetchDataframeStep
+from okapi.api.executor.planner import plan_query
+from okapi.api.executor.planner.query_plan import QueryPlan
+from okapi.api.executor.planner.steps import FetchDataframeStep
 
 
 class TestPlanPredictorsSelect:

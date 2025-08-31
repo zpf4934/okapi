@@ -1,6 +1,6 @@
 import json
 
-from mindsdb.api.executor.data_types.response_type import RESPONSE_TYPE
+from okapi.api.executor.data_types.response_type import RESPONSE_TYPE
 from tests.integration.utils.http_test_helpers import HTTPHelperMixin
 
 CID_A = 19999996

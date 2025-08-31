@@ -10,7 +10,7 @@ import os
 
 import pandas as pd
 
-from mindsdb.utilities.cache import RedisCache, FileCache, dataframe_checksum
+from okapi.utilities.cache import RedisCache, FileCache, dataframe_checksum
 
 
 class TestCashe(unittest.TestCase):

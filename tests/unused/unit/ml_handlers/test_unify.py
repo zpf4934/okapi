@@ -3,7 +3,7 @@ from unittest.mock import patch, MagicMock
 import pandas as pd
 from collections import OrderedDict
 
-from mindsdb.integrations.handlers.unify_handler.unify_handler import UnifyHandler  # Replace with the actual import path
+from okapi.integrations.handlers.unify_handler.unify_handler import UnifyHandler  # Replace with the actual import path
 
 
 class TestUnify(unittest.TestCase):

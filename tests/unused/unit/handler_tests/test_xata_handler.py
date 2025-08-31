@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from mindsdb_sql_parser import parse_sql
 
-from mindsdb.tests.unit.executor_test_base import BaseExecutorTest
+from okapi.tests.unit.executor_test_base import BaseExecutorTest
 
 try:
     xata = importlib.import_module("xata")

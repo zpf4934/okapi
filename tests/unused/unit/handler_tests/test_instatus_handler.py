@@ -1,6 +1,6 @@
 import unittest
-from mindsdb.integrations.handlers.instatus_handler.instatus_handler import InstatusHandler
-from mindsdb.api.executor.data_types.response_type import RESPONSE_TYPE
+from okapi.integrations.handlers.instatus_handler.instatus_handler import InstatusHandler
+from okapi.api.executor.data_types.response_type import RESPONSE_TYPE
 import pandas as pd
 import os
 

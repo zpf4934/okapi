@@ -3,7 +3,7 @@ from unittest.mock import MagicMock
 
 from typing import List, Dict, Any
 
-from mindsdb.interfaces.skills.custom.text2sql.mindsdb_kb_tools import (
+from okapi.interfaces.skills.custom.text2sql.mindsdb_kb_tools import (
     KnowledgeBaseListTool,
     KnowledgeBaseInfoTool,
     KnowledgeBaseQueryTool

@@ -5,8 +5,8 @@ import pytest
 from unittest.mock import MagicMock
 
 from mindsdb_sql_parser import parse_sql
-from mindsdb.integrations.handlers.email_handler.email_tables import EmailsTable
-from mindsdb.integrations.handlers.email_handler.email_handler import EmailHandler
+from okapi.integrations.handlers.email_handler.email_tables import EmailsTable
+from okapi.integrations.handlers.email_handler.email_handler import EmailHandler
 
 
 class TestEmailHandler:

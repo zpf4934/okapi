@@ -8,10 +8,10 @@ import os
 import pandas as pd
 import numpy as np
 
-from mindsdb.utilities.render.sqlalchemy_render import SqlalchemyRender
+from okapi.utilities.render.sqlalchemy_render import SqlalchemyRender
 
-from mindsdb.api.executor.utilities.sql import query_df
-from mindsdb.api.mysql.mysql_proxy.utilities.lightwood_dtype import dtype
+from okapi.api.executor.utilities.sql import query_df
+from okapi.api.mysql.mysql_proxy.utilities.lightwood_dtype import dtype
 
 # How to run:
 #  env PYTHONPATH=./ pytest tests/unit/test_executor.py
@@ -567,7 +567,7 @@ class Test(BaseExecutorMockPredictor):
 
     @patch("mindsdb.integrations.handlers.postgres_handler.Handler")
     def test_drop_database(self, mock_handler):
-        from mindsdb.utilities.exception import EntityNotExistsError
+        from okapi.utilities.exception import EntityNotExistsError
 
         # remove existing (check different cases)
         self.set_handler(mock_handler, name="pg", tables={})
@@ -1246,7 +1246,7 @@ class TestIfExistsIfNotExists(BaseExecutorMockPredictor):
         self.set_executor(mock_lightwood=True, mock_model_controller=True, import_dummy_ml=True)
 
     def test_ml_engine(self):
-        from mindsdb.utilities.exception import EntityExistsError, EntityNotExistsError
+        from okapi.utilities.exception import EntityExistsError, EntityNotExistsError
 
         sql = """
             CREATE ML_ENGINE test_engine
@@ -1297,7 +1297,7 @@ class TestIfExistsIfNotExists(BaseExecutorMockPredictor):
         self.execute("DROP ML_ENGINE IF EXISTS test_engine2")
 
     def test_predictor(self):
-        from mindsdb.utilities.exception import EntityExistsError, EntityNotExistsError
+        from okapi.utilities.exception import EntityExistsError, EntityNotExistsError
 
         # create a predictor from dummy ml handler
         sql = """
@@ -1352,7 +1352,7 @@ class TestIfExistsIfNotExists(BaseExecutorMockPredictor):
         self.execute("DROP MODEL IF EXISTS test_predictor2")
 
     def test_project(self):
-        from mindsdb.utilities.exception import EntityExistsError
+        from okapi.utilities.exception import EntityExistsError
 
         sql = "CREATE PROJECT another_test_project"
         self.execute(sql)
@@ -1368,7 +1368,7 @@ class TestIfExistsIfNotExists(BaseExecutorMockPredictor):
         self.execute("DROP PROJECT another_TEST_project")
 
     def test_database_integration(self):
-        from mindsdb.utilities.exception import EntityExistsError, EntityNotExistsError
+        from okapi.utilities.exception import EntityExistsError, EntityNotExistsError
 
         sql = """
             CREATE DATABASE test_database
@@ -1417,7 +1417,7 @@ class TestIfExistsIfNotExists(BaseExecutorMockPredictor):
         self.execute("DROP DATABASE IF EXISTS test_database2")
 
     def test_job(self):
-        from mindsdb.utilities.exception import EntityExistsError, EntityNotExistsError
+        from okapi.utilities.exception import EntityExistsError, EntityNotExistsError
 
         # create a simple job
         sql = """
@@ -1458,7 +1458,7 @@ class TestIfExistsIfNotExists(BaseExecutorMockPredictor):
 
     @patch("mindsdb.integrations.handlers.postgres_handler.Handler")
     def test_view(self, mock_handler):
-        from mindsdb.utilities.exception import EntityExistsError, EntityNotExistsError
+        from okapi.utilities.exception import EntityExistsError, EntityNotExistsError
 
         df = pd.DataFrame(
             [

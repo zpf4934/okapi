@@ -1,6 +1,6 @@
 # NOTE: generated with llm
 import pytest
-from mindsdb.utilities.security import validate_urls
+from okapi.utilities.security import validate_urls
 
 
 class TestValidateUrls:

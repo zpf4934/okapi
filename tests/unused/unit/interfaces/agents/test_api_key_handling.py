@@ -2,8 +2,8 @@ import os
 import unittest
 from unittest.mock import patch, MagicMock
 
-from mindsdb.integrations.utilities.handler_utils import get_api_key
-from mindsdb.interfaces.agents.agents_controller import AgentsController
+from okapi.integrations.utilities.handler_utils import get_api_key
+from okapi.interfaces.agents.agents_controller import AgentsController
 
 
 class TestAgentApiKeyHandling(unittest.TestCase):

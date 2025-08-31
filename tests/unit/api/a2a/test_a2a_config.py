@@ -4,7 +4,7 @@ import sys
 import json
 import tempfile
 
-from mindsdb.utilities.config import Config
+from okapi.utilities.config import Config
 
 
 class TestA2AConfiguration(unittest.TestCase):

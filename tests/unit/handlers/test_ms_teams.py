@@ -7,8 +7,8 @@ import pandas as pd
 from base_handler_test import BaseHandlerTestSetup, BaseAPIResourceTestSetup
 
 try:
-    from mindsdb.integrations.handlers.ms_teams_handler.ms_teams_handler import MSTeamsHandler
-    from mindsdb.integrations.handlers.ms_teams_handler.ms_teams_tables import (
+    from okapi.integrations.handlers.ms_teams_handler.ms_teams_handler import MSTeamsHandler
+    from okapi.integrations.handlers.ms_teams_handler.ms_teams_tables import (
         TeamsTable,
         ChannelsTable,
         ChannelMessagesTable,
@@ -18,11 +18,11 @@ try:
 except ImportError:
     pytestmark = pytest.mark.skip("MSTeams handler not installed")
 
-from mindsdb.integrations.libs.response import (
+from okapi.integrations.libs.response import (
     HandlerStatusResponse as StatusResponse,
 )
-from mindsdb.integrations.utilities.handlers.auth_utilities.exceptions import AuthException
-from mindsdb.integrations.utilities.sql_utils import FilterCondition, FilterOperator
+from okapi.integrations.utilities.handlers.auth_utilities.exceptions import AuthException
+from okapi.integrations.utilities.sql_utils import FilterCondition, FilterOperator
 
 
 class TestMSTeamsHandler(BaseHandlerTestSetup, unittest.TestCase):

@@ -8,13 +8,13 @@ from unittest.mock import patch, MagicMock
 from requests import Response, Request
 from bs4 import BeautifulSoup
 
-from mindsdb.integrations.libs.api_handler_exceptions import TableAlreadyExists
-from mindsdb.integrations.handlers.web_handler.web_handler import WebHandler
-from mindsdb.integrations.handlers.web_handler.web_handler import CrawlerTable
-from mindsdb.integrations.handlers.web_handler import urlcrawl_helpers as helpers
+from okapi.integrations.libs.api_handler_exceptions import TableAlreadyExists
+from okapi.integrations.handlers.web_handler.web_handler import WebHandler
+from okapi.integrations.handlers.web_handler.web_handler import CrawlerTable
+from okapi.integrations.handlers.web_handler import urlcrawl_helpers as helpers
 
 
-from mindsdb.integrations.utilities.sql_utils import (FilterCondition, FilterOperator)
+from okapi.integrations.utilities.sql_utils import (FilterCondition, FilterOperator)
 
 
 class TestWebsHandler(unittest.TestCase):
