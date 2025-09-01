@@ -20,7 +20,7 @@ from langchain_core.callbacks.base import BaseCallbackHandler
 
 from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from langchain_core.messages.base import BaseMessage
-from langchain_core.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate, MessagesPlaceholder
 from langchain_core.tools import Tool
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
@@ -66,6 +66,7 @@ from okapi.interfaces.agents.constants import (
 from okapi.interfaces.skills.skill_tool import skill_tool, SkillData
 from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import SystemMessage
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
 from okapi.utilities.langfuse import LangfuseClientWrapper
@@ -427,7 +428,8 @@ class LangchainAgent:
             if isinstance(answer, str) and len(answer) > 0:
                 memory.chat_memory.add_ai_message(answer)
 
-        agent_type = args.get("agent_type", DEFAULT_AGENT_TYPE)
+        # agent_type = args.get("agent_type", DEFAULT_AGENT_TYPE)
+        agent_type = "structured-chat-zero-shot-react-description"
         agent_kwargs = {
                 "prefix": MINDSDB_PREFIX,  # Override default "Assistant is a large language model..." text
                 "format_instructions": EXPLICIT_FORMAT_INSTRUCTIONS,  # More explicit tool calling instructions
