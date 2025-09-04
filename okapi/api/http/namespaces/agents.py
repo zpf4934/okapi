@@ -2,7 +2,7 @@ import os
 import json
 import traceback
 from http import HTTPStatus
-from typing import Dict, Iterable, List
+from typing import Dict, Iterable, List, AsyncGenerator
 
 from flask import request, Response
 from flask_restx import Resource

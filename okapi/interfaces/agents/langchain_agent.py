@@ -1,7 +1,7 @@
 import json
 import asyncio
 from concurrent.futures import as_completed, TimeoutError
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional, Union
 from uuid import uuid4
 import queue
 import re
@@ -9,20 +9,28 @@ import threading
 import numpy as np
 import pandas as pd
 
-from langchain.agents import AgentExecutor, create_openai_functions_agent
-from langchain.agents.initialize import initialize_agent
+from langchain.agents import AgentExecutor
 from langchain.chains.conversation.memory import ConversationSummaryBufferMemory
 from langchain_community.chat_models import ChatAnyscale, ChatLiteLLM, ChatOllama
 from langchain_writer import ChatWriter
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.agents import AgentAction, AgentStep
 from langchain_core.callbacks.base import BaseCallbackHandler
+from langchain_core.prompts.chat import (
+    ChatPromptTemplate,
+    HumanMessagePromptTemplate,
+    SystemMessagePromptTemplate,
+)
 
+from langchain.agents.format_scratchpad import format_log_to_str
+from langchain_core.runnables import Runnable, RunnablePassthrough
 from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from langchain_core.messages.base import BaseMessage
-from langchain_core.prompts import PromptTemplate, MessagesPlaceholder
+from langchain_core.prompts import PromptTemplate
 from langchain_core.tools import Tool
 from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain.agents.structured_chat.prompt import FORMAT_INSTRUCTIONS, PREFIX, SUFFIX
+from langchain.tools.render import render_text_description_and_args
 
 from okapi.integrations.libs.llm.utils import get_llm_config
 from okapi.integrations.utilities.handler_utils import get_api_key
@@ -39,12 +47,11 @@ from okapi.utilities.context import context as ctx
 from .mindsdb_chat_model import ChatMindsdb
 from .callback_handlers import LogCallbackHandler, ContextCaptureCallback
 from .langfuse_callback_handler import LangfuseCallbackHandler, get_skills
-from .safe_output_parser import SafeOutputParser, SafeOpenAIFunctionsOutputParser
+from .safe_output_parser import SafeJSONAgentOutputParser
 
 from okapi.interfaces.agents.constants import (
     OPEN_AI_CHAT_MODELS,
     DEFAULT_AGENT_TIMEOUT_SECONDS,
-    DEFAULT_AGENT_TYPE,
     DEFAULT_EMBEDDINGS_MODEL_PROVIDER,
     DEFAULT_MAX_ITERATIONS,
     DEFAULT_MAX_TOKENS,
@@ -60,8 +67,6 @@ from okapi.interfaces.agents.constants import (
     TRACE_ID_COLUMN,
     DEFAULT_AGENT_SYSTEM_PROMPT,
     WRITER_CHAT_MODELS,
-    MINDSDB_PREFIX,
-    EXPLICIT_FORMAT_INSTRUCTIONS,
 )
 from okapi.interfaces.skills.skill_tool import skill_tool, SkillData
 from langchain_anthropic import ChatAnthropic
@@ -189,7 +194,7 @@ def prepare_prompts(df, base_template, input_variables, user_column=USER_COLUMN)
     empty_prompt_ids = np.where(df[input_variables].isna().all(axis=1).values)[0]
 
     # Combine system prompt with user-provided template
-    base_template = f"{DEFAULT_AGENT_SYSTEM_PROMPT}\n\n{base_template}"
+    # base_template = f"{DEFAULT_AGENT_SYSTEM_PROMPT}\n\n{base_template}"
 
     base_template = base_template.replace("{{", "{").replace("}}", "}")
     prompts = []
@@ -389,6 +394,59 @@ class LangchainAgent:
         df.iloc[:-1, df.columns.get_loc(user_column)] = None
         return self.stream_agent(df, agent, args)
 
+    def create_prompt(
+        self,
+        prefix: str = PREFIX,
+        suffix: str = SUFFIX,
+        human_message_template: str = "{input}\n\n{agent_scratchpad}",
+        format_instructions: str = FORMAT_INSTRUCTIONS,
+        input_variables: Optional[list[str]] = None,
+        memory_prompts = None,
+    ):
+        template = f"{DEFAULT_AGENT_SYSTEM_PROMPT}\n\n{prefix}\n\n{{tools}}\n\n{format_instructions}\n\n{suffix}"
+        _memory_prompts = memory_prompts or []
+        messages = [
+            SystemMessagePromptTemplate.from_template(template),
+            *_memory_prompts,
+            HumanMessagePromptTemplate.from_template(human_message_template),
+        ]
+        return ChatPromptTemplate(input_variables=input_variables, messages=messages) 
+    
+    def create_structured_chat_agent(
+        self,
+        llm,
+        tools,
+        prompt: ChatPromptTemplate,
+        tools_renderer = render_text_description_and_args,
+        *,
+        stop_sequence: Union[bool, list[str]] = True,
+    ) -> Runnable:
+        missing_vars = {"tools", "tool_names", "agent_scratchpad"}.difference(
+            prompt.input_variables + list(prompt.partial_variables),
+        )
+        if missing_vars:
+            msg = f"Prompt missing required variables: {missing_vars}"
+            raise ValueError(msg)
+
+        prompt = prompt.partial(
+            tools=tools_renderer(list(tools)),
+            tool_names=", ".join([t.name for t in tools]),
+        )
+        if stop_sequence:
+            stop = ["\nObservation"] if stop_sequence is True else stop_sequence
+            llm_with_stop = llm.bind(stop=stop)
+        else:
+            llm_with_stop = llm
+
+        return (
+            RunnablePassthrough.assign(
+                agent_scratchpad=lambda x: format_log_to_str(x["intermediate_steps"]),
+            )
+            | prompt
+            | llm_with_stop
+            | SafeJSONAgentOutputParser()
+        )
+        
     def create_agent(self, df: pd.DataFrame) -> AgentExecutor:
         # Set up tools.
 
@@ -401,7 +459,7 @@ class LangchainAgent:
         if args.get("mode") == "retrieval":
             self.args.pop("mode")
 
-        tools = self._langchain_tools_from_skills(llm) + asyncio.run(self._langchain_tools_from_mcp())
+        tools = self._langchain_tools_from_skills(llm) + self._langchain_tools_from_mcp()
         
 
         # Prefer prediction prompt template over original if provided.
@@ -427,33 +485,22 @@ class LangchainAgent:
                 memory.chat_memory.add_user_message(question)
             if isinstance(answer, str) and len(answer) > 0:
                 memory.chat_memory.add_ai_message(answer)
-
-        # agent_type = args.get("agent_type", DEFAULT_AGENT_TYPE)
-        agent_type = "structured-chat-zero-shot-react-description"
-        agent_kwargs = {
-                "prefix": MINDSDB_PREFIX,  # Override default "Assistant is a large language model..." text
-                "format_instructions": EXPLICIT_FORMAT_INSTRUCTIONS,  # More explicit tool calling instructions
-            }
-        if agent_type == DEFAULT_AGENT_TYPE:
-            agent_kwargs['output_parser'] = SafeOutputParser()
-        agent_executor = initialize_agent(
-            tools,
-            llm,
-            agent=agent_type,
-            # Use custom output parser to handle flaky LLMs that don't ALWAYS conform to output format.
-            agent_kwargs=agent_kwargs,
-            # Calls the agent's LLM Chain one final time to generate a final answer based on the previous steps
-            early_stopping_method="generate",
-            handle_parsing_errors=self._handle_parsing_errors,
-            # Timeout per agent invocation.
+        
+        prompt = self.create_prompt()
+        agent = self.create_structured_chat_agent(llm=llm, tools=tools, prompt=prompt)
+        agent_executor = AgentExecutor(
+            agent=agent, 
+            tools=tools, 
+            # early_stopping_method="generate", 
             max_execution_time=args.get(
                 "timeout_seconds",
                 args.get("timeout_seconds", DEFAULT_AGENT_TIMEOUT_SECONDS),
-            ),
-            max_iterations=args.get("max_iterations", args.get("max_iterations", DEFAULT_MAX_ITERATIONS)),
-            memory=memory,
+            ), 
+            max_iterations=args.get("max_iterations", args.get("max_iterations", DEFAULT_MAX_ITERATIONS)), 
+            memory=memory, 
             verbose=args.get("verbose", args.get("verbose", False)),
-        )
+            handle_parsing_errors=True
+            )
         return agent_executor
 
     def _langchain_tools_from_skills(self, llm):
@@ -483,12 +530,12 @@ class LangchainAgent:
                 all_tools.append(tool)
         return all_tools
     
-    async def _langchain_tools_from_mcp(self):
+    def _langchain_tools_from_mcp(self):
         tools = []
         mcp_config = self.args.get("mcp", None)
         if mcp_config:
             client = MultiServerMCPClient(mcp_config)
-            tools = await client.get_tools()
+            tools = asyncio.run(client.get_tools())
         return tools
 
     def _get_agent_callbacks(self, args: Dict) -> List:
@@ -576,7 +623,7 @@ AI: {response}"""
                 return {CONTEXT_COLUMN: [], ASSISTANT_COLUMN: ""}
             try:
                 callbacks, context_callback = prepare_callbacks(self, args)
-                result = agent_executor.invoke(prompt, config={"callbacks": callbacks})
+                result = asyncio.run(agent_executor.ainvoke({"input":prompt}, config={"callbacks": callbacks}))
                 captured_context = context_callback.get_contexts()
                 output = result["output"] if isinstance(result, dict) and "output" in result else str(result)
                 return {CONTEXT_COLUMN: captured_context, ASSISTANT_COLUMN: output}
@@ -653,18 +700,24 @@ AI: {response}"""
         # Add event dispatch callback handler only to streaming completions.
         event_dispatch_callback_handler = EventDispatchCallbackHandler(chunk_queue)
         callbacks.append(event_dispatch_callback_handler)
-        stream_iterator = agent_executor.stream(prompt, config={"callbacks": callbacks})
+        stream_iterator = agent_executor.astream({"input":prompt}, config={"callbacks": callbacks})
 
         agent_executor_finished_event = threading.Event()
-
+        
         def stream_worker(context: dict):
             try:
                 ctx.load(context)
-                for chunk in stream_iterator:
-                    chunk_queue.put(chunk)
+                # 运行异步迭代器直到完成
+                asyncio.run(asyncio.wait_for(process_stream(stream_iterator, chunk_queue), timeout=None))
+            except Exception as e:
+                logger.error(f"Error in stream_worker: {e}")
             finally:
                 # Wrap in try/finally to always set the thread event even if there's an exception.
                 agent_executor_finished_event.set()
+                
+        async def process_stream(stream_iterator, chunk_queue):
+            async for chunk in stream_iterator:
+                chunk_queue.put(chunk)
 
         # Enqueue Langchain agent streaming chunks in a separate thread to not block event chunks.
         executor_stream_thread = threading.Thread(
@@ -742,3 +795,6 @@ AI: {response}"""
         if isinstance(chunk, (str, int, float, bool, type(None))):
             return chunk
         return str(chunk)
+
+
+            

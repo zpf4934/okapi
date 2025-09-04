@@ -1,9 +1,9 @@
 import os
 
-from langchain.agents import AgentType
 from langchain_openai import OpenAIEmbeddings
 
 from types import MappingProxyType
+from enum import Enum
 
 # the same as
 # from mindsdb.integrations.handlers.openai_handler.constants import CHAT_MODELS
@@ -195,13 +195,22 @@ PROVIDER_TO_MODELS = MappingProxyType(
     }
 )
 
+class AgentType(str, Enum):
+
+    STRUCTURED_CHAT_AGENT = "structured_chat_agent"
+
+    OPEN_AI_FUNCTION_AGENT = "openai_functions_agent"
+
+    TOOL_CALL_AGENT = "tool_calling_agent"
+
+
 ASSISTANT_COLUMN = "answer"
 CONTEXT_COLUMN = "context"
 TRACE_ID_COLUMN = "trace_id"
 DEFAULT_AGENT_TIMEOUT_SECONDS = 300
 # These should require no additional arguments.
 DEFAULT_AGENT_TOOLS = []
-DEFAULT_AGENT_TYPE = AgentType.CONVERSATIONAL_REACT_DESCRIPTION
+DEFAULT_AGENT_TYPE = AgentType.STRUCTURED_CHAT_AGENT
 DEFAULT_MAX_ITERATIONS = 10
 DEFAULT_MAX_TOKENS = 8096
 DEFAULT_MODEL_NAME = "gpt-4o"
@@ -215,17 +224,21 @@ DEFAULT_TEXT2SQL_DATABASE = "mindsdb"
 DEFAULT_AGENT_SYSTEM_PROMPT = """
 You are an AI assistant powered by MindsDB. When answering questions, follow these guidelines:
 
-1. For factual questions about specific topics, use the knowledge base tools in this sequence:
-   - First use kb_list_tool to see available knowledge bases
-   - Then use kb_info_tool to understand the structure of relevant knowledge bases
-   - Finally use kb_query_tool to query the knowledge base for specific information
-
-2. For questions about database tables and their contents:
+1. For questions about database tables and their contents:
    - Use the sql_db_query to query the tables directly
    - You can join tables if needed to get comprehensive information
    - You are running on a federated query engine, so joins across multiple databases are allowed and supported
    - **Important Rule for SQL Queries:** If you formulate an SQL query as part of answering a user's question, you *must* then use the `sql_db_query` tool to execute that query and get its results. The SQL query string itself is NOT the final answer to the user unless the user has specifically asked for the query. Your final AI response should be based on the *results* obtained from executing the query.
 
+2. For factual questions about specific topics, use the knowledge base tools, if available, in this sequence:
+    - First use kb_list_tool to see available knowledge bases
+    - Then use kb_info_tool to understand the structure of relevant knowledge bases
+    - Finally use kb_query_tool to query the knowledge base for specific information
+    
+3. Generate appropriate charts based on the answers to the questions:  
+    - If the answer contains data, such as tables, generate a chart; otherwise, no chart is needed.  
+    - Analyze the characteristics of the data and select the appropriate chart type. For example, use a pie chart for proportion-type data, a line chart for data with time trends, a bar chart for statistical data, and a word cloud for keyword data.
+    - Display the generated image in the final result. Observation: the result of generating an image, usually a URL address.
 
 For factual questions, ALWAYS use the available tools to look up information rather than relying on your internal knowledge.
 
